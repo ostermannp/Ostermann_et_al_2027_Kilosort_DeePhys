@@ -25,7 +25,7 @@ This repository contains the analysis scripts used in **Ostermann et al. 2027** 
 ## Prerequisites & Installation
 
 ### 1. Spike Sorting Environment (Python + MATLAB)
-* **Python / Mamba:** Create the required environment using the provided YAML file:
+* **Python / Mamba:** Create the required environment based on the provided YAML file:
 * **Kilosort 2.5:** Clone or download [Kilosort 2.5] locally.
 * **MATLAB:** A licensed MATLAB installation (tested with R2023b) is required to run Kilosort 2.5 via SpikeInterface.
 
