@@ -39,7 +39,7 @@ This repository contains the analysis scripts used in **Ostermann et al. 2027** 
 
 > **Note:** Raw electrophysiological recordings are not included in this repository due to file size constraints. Before running the scripts, replace all placeholder paths (e.g., `/path/to/...`) with your local directories.
 
-### Part 1: Spike Sorting (`spike_sorting/run_kilosort25_batch.py`)
+### Part 1: Spike Sorting (`1_spike_sorting/run_kilosort25_batch.py`)
 
 This script processes Maxwell Biosystems HD-MEA recordings (`.raw.h5`) in batch mode using Kilosort 2.5 parameters adapted for DRG neurons and MaxWell Biosystems MaxOne Linux workstations (`nblocks = 0`, `NT = 2112`, `nfilt_factor = 2`) with explicit RAM cleanup between recordings.
 
@@ -57,7 +57,7 @@ This script processes Maxwell Biosystems HD-MEA recordings (`.raw.h5`) in batch 
 
 ---
 
-### Part 2: DeePhys Phenotyping Pipeline (`DeePhys_pipeline/`)
+### Part 2: DeePhys Phenotyping Pipeline (`2_DeePhys_pipeline/`)
 
 Run the four MATLAB scripts sequentially (`01` → `04`). The pipeline uses adapted quality-control (QC) thresholds tailored for low-firing primary DRG neurons.
 
