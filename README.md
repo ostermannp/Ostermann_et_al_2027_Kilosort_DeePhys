@@ -93,7 +93,7 @@ Run the four MATLAB scripts sequentially (`01` → `04`). The pipeline uses adap
 If you use these scripts in your research, please cite our paper as well as the underlying SpikeInterface, Kilosort 2.5, and DeePhys frameworks:
 
 ```bibtex
-@article{Author2026_DRG,
+@article{Ostermann,
   title   = {[tba]},
   author  = {[tba]},
   journal = {[tba]},
