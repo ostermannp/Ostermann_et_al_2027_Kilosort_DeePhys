@@ -28,17 +28,17 @@ This repository contains the analysis scripts used in **Ostermann et al. 2027** 
 
 ### 2. Downstream Phenotyping (DeePhys)
 * Download or clone the [DeePhys](https://github.com/hornauerp/DeePhys) repository locally.
-* Ensure MATLAB has access to the **Statistics and Machine Learning Toolbox** (required for `evalclusters` and `kmeans`).
+* Follow the DeePhys installation guide by Philipp Hornauer et al.
 
 ---
 
 ## Step-by-Step Usage
 
-> **Note:** Raw electrophysiological recordings are not included in this repository due to file size constraints. Data are available at **[Insert Zenodo / DANDI / Repository Link & DOI]**. Before running the scripts, replace all placeholder paths (e.g., `/path/to/...`) with your local directories.
+> **Note:** Raw electrophysiological recordings are not included in this repository due to file size constraints. Before running the scripts, replace all placeholder paths (e.g., `/path/to/...`) with your local directories.
 
 ### Part 1: Spike Sorting (`spike_sorting/run_kilosort25_batch.py`)
 
-This script processes Maxwell Biosystems HD-MEA recordings (`.raw.h5`) in batch mode using Kilosort 2.5 parameters adapted for DRG neurons and HD-MEA stability (`nblocks = 0`, `NT = 2112`, `nfilt_factor = 2`) with explicit RAM cleanup between recordings.
+This script processes Maxwell Biosystems HD-MEA recordings (`.raw.h5`) in batch mode using Kilosort 2.5 parameters adapted for DRG neurons and MaxWell Biosystems MaxOne Linux workstations (`nblocks = 0`, `NT = 2112`, `nfilt_factor = 2`) with explicit RAM cleanup between recordings.
 
 1. Open `spike_sorting/run_kilosort25_batch.py` and configure Section **1. USER CONFIGURATION**:
    * `KILOSORT_PATH`: Path to your local Kilosort 2.5 folder.
@@ -54,34 +54,34 @@ This script processes Maxwell Biosystems HD-MEA recordings (`.raw.h5`) in batch 
 
 ---
 
-### Part 2: DeePhys Phenotyping Pipeline (`deephys_pipeline/`)
+### Part 2: DeePhys Phenotyping Pipeline (`DeePhys_pipeline/`)
 
-Run the four MATLAB scripts sequentially (`01` → `04`). All scripts use relaxed quality-control (QC) thresholds tailored for low-firing primary DRG neurons (`FiringRate >= 0.001 Hz`, `Amplitude = [5 1000] µV`, `KSLabel` disabled).
+Run the four MATLAB scripts sequentially (`01` → `04`). The pipeline uses adapted quality-control (QC) thresholds tailored for low-firing primary DRG neurons.
 
-#### Step 1: Data Processing & Feature Extraction (`01_data_processing.m`)
+#### Step 1: Data Processing & Feature Extraction (`_1_DataProcessing.m`)
 * **Configure:**
   * Set `addpath('/path/to/DeePhys-main')`.
   * Set `basePath`, `repPaths` (pointing to each `sorter_output` folder), and matching `replicateNames` (`'Rep1'`, `'Rep2'`, ...).
   * Set `recDates` (`'YYYY-MM-DD'`), `metadata.PlatingDate`, `metadata.DIV`, `conditionName`, and `saveDir`.
 * **Output:** Saves individual `RecordingProcessor_<Condition>_<Replicate>.mat` files and a merged `<Condition>_FeatureStore.mat` into `saveDir`.
 
-#### Step 2: Feature Exploration & QC Plots (`02_feature_exploration.m`)
+#### Step 2: Feature Exploration & QC Plots (`_2_FeatureExploration.m`)
 * **Configure:**
   * Set `addpath('/path/to/DeePhys-main')`.
   * Set `fsFile` (path to `<Condition>_FeatureStore.mat` from Step 1) and `saveDir`.
-* **Output:** Generates reference waveform overlays, autocorrelogram (ACG) heatmaps, and per-replicate firing rate histograms (`.png` and `.pdf`) and checks for missing (`NaN`) values.
+* **Output:** Generates reference waveform overlays, autocorrelogram (ACG) heatmaps, and per-replicate firing rate histograms (`.png` and `.pdf`).
 
-#### Step 3: UMAP & Unsupervised Clustering (`03_phenotype_analysis.m`)
+#### Step 3: UMAP & Unsupervised Clustering (`_3_Phenotype_ClusterAnalysis.m`)
 * **Configure:**
   * Set `addpath('/path/to/DeePhys-main')`.
   * Set `saveDir` and list all generated `RecordingProcessor_*.mat` files in `proc_paths`.
 * **Output:** Computes unit-level UMAP embeddings, automatically determines the optimal cluster count $k$ via Silhouette evaluation (`evalclusters`), generates UMAP and network PCA plots, and exports `DRG_Unit_Cluster_Mapping.mat` along with Silhouette score `.csv` tables.
 
-#### Step 4: Single-Neuron Feature Export (`04_feature_export.m`)
+#### Step 4: Single-Neuron Feature Export (`_4_Export.m`)
 * **Configure:**
   * Set `addpath('/path/to/DeePhys-main')`.
   * Set `saveDir` and `fsFile` (must match Step 1).
-* **Output:** Performs an ID-consistent `outerjoin` of unit IDs, replicate labels, cluster assignments, and 22 core electrophysiological parameters, exporting the final dataset to `DRG_SingleNeuron_Properties.xlsx`.
+* **Output:** Performs an ID-consistent `outerjoin` of unit IDs, replicate labels, cluster assignments, and 22 investigator-curated core electrophysiological parameters, exporting the final dataset to `DRG_SingleNeuron_Properties.xlsx`.
 
 ---
 
@@ -91,10 +91,10 @@ If you use these scripts in your research, please cite our paper as well as the 
 
 ```bibtex
 @article{Author2026_DRG,
-  title   = {[Insert Paper Title Here]},
-  author  = {[Insert Authors Here]},
-  journal = {[Insert Journal Name]},
-  year    = {2026},
-  doi     = {[Insert DOI]}
+  title   = {[tba]},
+  author  = {[tba]},
+  journal = {[tba]},
+  year    = {2027},
+  doi     = {[tba]}
 }
 ```
