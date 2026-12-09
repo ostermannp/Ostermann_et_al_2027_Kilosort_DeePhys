@@ -5,14 +5,17 @@ This repository contains the analysis scripts used in **Ostermann et al. 2027** 
 ## Repository Structure
 
 ```text
-├── spike_sorting/
+├── 1_spike_sorting/
 │   ├── run_kilosort25_batch.py    # Batch spike sorting via SpikeInterface & Kilosort 2.5
 │   └── environment.yml            # Mamba environment specification
-├── deephys_pipeline/
-│   ├── 01_data_processing.m       # Data loading, DRG QC overrides & FeatureStore creation
-│   ├── 02_feature_exploration.m   # Quality control plots (Waveforms, ACG, Firing Rates)
-│   ├── 03_phenotype_analysis.m    # UMAP dimensionality reduction & Silhouette K-Means clustering
-│   └── 04_feature_export.m        # ID-consistent export of 22 core biological features to Excel
+├── 2_DeePhys_Pipeline/
+│   ├── DeePhys_KS25_ML2023b_1_DataProcessing.m       # Data loading, DRG QC overrides & FeatureStore creation
+│   ├── DeePhys_KS25_ML2023b_2_FeatureExploration.m   # Quality control plots (Waveforms, ACG, Firing Rates)
+│   ├── DeePhys_KS25_ML2023b_3_Phenotype_ClusterAnalysis.m    # UMAP dimensionality reduction & Silhouette K-Means clustering
+│   └── DeePhys_KS25_ML2023b_4_Export.m               # ID-consistent export of 22 core biological features to Excel
+├── example_output/
+│   ├── Tables/
+│   ├── Figures/
 ├── LICENSE
 └── README.md
 ```
