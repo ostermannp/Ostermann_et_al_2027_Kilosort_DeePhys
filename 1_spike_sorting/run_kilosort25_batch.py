@@ -66,9 +66,9 @@ params['n_jobs'] = -1
 params['chunk_duration'] = "1s"
 
 # Hardware & HD-MEA stability optimizations
-params['NT'] = 32 * 64 + 64   # 2112: Prevents CUDA out-of-memory errors
-params['nblocks'] = 0         # Disables drift correction (prevents NaN crashes on HD-MEAs)
-params['nfilt_factor'] = 2    # Limits template count to 2x channels to avoid kernel overload
+params['NT'] = 32 * 64 + 64
+params['nblocks'] = 0   
+params['nfilt_factor'] = 2 
 
 
 # ==========================================
