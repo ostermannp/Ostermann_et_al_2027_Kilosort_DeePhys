@@ -1,4 +1,4 @@
-# Electrophysiological Analysis Pipeline for DRG Neurons (SpikeInterface / Kilosort 2.5 & DeePhys)
+# Electrophysiological Analysis Pipeline for High-Density Multi-Electrode Recordings of DRG Neurons (SpikeInterface / Kilosort 2.5 & DeePhys)
 
 This repository contains the analysis scripts used in **Ostermann et al. 2027** to perform automated spike sorting of high-density microelectrode array (HD-MEA) recordings and downstream single-neuron phenotyping of Dorsal Root Ganglion (DRG) neurons.
 
