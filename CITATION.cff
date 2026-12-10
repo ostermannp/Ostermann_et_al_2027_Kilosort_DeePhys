@@ -1,1 +1,9 @@
-
+cff-version: 1.2.0
+message: "If you use these scripts, please cite our paper."
+title: "DeePhys-driven analysis of DRG neurons"
+version: 1.0.0
+date-released: 2026-12-10
+authors:
+  - family-names: "Ostermann"
+    given-names: "Philipp"
+    orcid: "https://orcid.org/0000-0002-4419-6119"
