@@ -78,7 +78,7 @@ Run the four MATLAB scripts sequentially (`01` → `04`). The pipeline uses adap
 * **Configure:**
   * Set `addpath('/path/to/DeePhys-main')`.
   * Set `saveDir` and list all generated `RecordingProcessor_*.mat` files in `proc_paths`.
-* **Output:** Computes unit-level UMAP embeddings, automatically determines the optimal cluster count $k$ via Silhouette evaluation (`evalclusters`), generates UMAP and network PCA plots, and exports `DRG_Unit_Cluster_Mapping.mat` along with Silhouette score `.csv` tables.
+* **Output:** Computes unit-level UMAP embeddings, automatically determines the optimal cluster count $k$ via Silhouette evaluation (`evalclusters`), generates UMAP and PCA plots, and exports `DRG_Unit_Cluster_Mapping.mat` along with Silhouette score `.csv` tables.
 
 #### Step 4: Single-Neuron Feature Export (`_4_Export.m`)
 * **Configure:**
