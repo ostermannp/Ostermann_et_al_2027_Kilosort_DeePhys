@@ -41,7 +41,7 @@ This repository contains the analysis scripts used in **Ostermann et al. 2027** 
 
 ### Part 1: Spike Sorting (`1_spike_sorting/run_kilosort25_batch.py`)
 
-This script processes Maxwell Biosystems HD-MEA recordings (`.raw.h5`) in batch mode using Kilosort 2.5 parameters adapted for DRG neurons and MaxWell Biosystems MaxOne Linux workstations (`nblocks = 0`, `NT = 2112`, `nfilt_factor = 2`) with explicit RAM cleanup between recordings.
+This script processes Maxwell Biosystems HD-MEA recordings (`.raw.h5`) in batch mode using Kilosort 2.5 parameters adapted for DRG neurons and MaxWell Biosystems MaxOne Linux workstations with explicit RAM cleanup between recordings.
 
 1. Open `spike_sorting/run_kilosort25_batch.py` and configure Section **1. USER CONFIGURATION**:
    * `KILOSORT_PATH`: Path to your local Kilosort 2.5 folder.
